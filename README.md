@@ -1,15 +1,15 @@
-# ARHAM.exe // PORTFOLIO_V2
+# ABHINAV.exe // PORTFOLIO_V3
 
 ```
-    ___    ____  __  ______    __  ___          ____  ____  ____  __________________  __    ________ 
-   /   |  / __ \/ / / / __ \  /  |/  /         / __ \/ __ \/ __ \/_  __/ ____/ __ \/ /   /  _/ __ \
-  / /| | / /_/ / /_/ / /_/ / / /|_/ /  ______ / /_/ / / / / /_/ / / / / /_  / / / / /    / // / / /
- / ___ |/ _, _/ __  / __  | / /  / /  /_____// ____/ /_/ / _, _/ / / / __/ / /_/ / /____/ // /_/ / 
-/_/  |_/_/ |_/_/ /_/_/ |_| /_/  /_/         /_/    \____/_/ |_| /_/ /_/    \____/_____/___/\____/  
-                                                            
+    ___    ____  __  ______  _   _____    _    __
+   /   |  / __ )/ / / /  _/ / | / /   |  | |  / /
+  / /| | / __  / /_/ // /  /  |/ / /| |  | | / / 
+ / ___ |/ /_/ / __  // /  / /|  / ___ |  | |/ /  
+/_/  |_/_____/_/ /_/___/ /_/ |_/_/  |_|  |___/   
+                                                 
 >> SYSTEM_STATUS: ONLINE
 >> THEME: NEO_BRUTALISM
->> VERSION: 2.0.0
+>> VERSION: 3.0.0
 ```
 
 > **WARNING**: This is NOT a standard portfolio. It is a raw, unfiltered expression of code. No cookies. No trackers. Just pure HTML, CSS, and JS anarchy.
@@ -36,7 +36,8 @@ It's not about being pretty. It's about being **BOLD**.
 | **CORE** | `HTML5` | [OPTIMIZED] |
 | **STYLING** | `TailwindCSS` | [LOADED] |
 | **SCRIPTING** | `Vanilla JS` | [ACTIVE] |
-| **APIs** | `GitHub API` + `LeetCard` | [STREAMING] |
+| **BACKEND** | `Python` + `Django` | [INTEGRATED] |
+| **APIs** | `GitHub API` | [STREAMING] |
 | **ICONS** | `Remix Icons` | [LINKED] |
 | **FONTS** | `Space Grotesk` + `JetBrains Mono` | [IMPORTED] |
 
@@ -68,7 +69,6 @@ It's not about being pretty. It's about being **BOLD**.
 > Real-time data visualization of development activity.
 > - **Dual-Profile Interface**: Side-by-side GitHub and LeetCode stats.
 > - **Live GitHub API**: Dynamic fetching of Repos, Followers, and Commits.
-> - **LeetCard Integration**: Real-time LeetCode problem-solving heatmap.
 > - **Parallel Layout**: Perfectly balanced columns with mirrored headers and activity matrices.
 
 ---
@@ -84,14 +84,16 @@ It's not about being pretty. It's about being **BOLD**.
 └── README.md            # [FILE] You are here
 ```
 
+---
+
 ## /// CONTACT_COORDINATES
 
 **TRANSMISSION OPEN:**
-- **MAIL**: `topiwalaarham@gmail.com`
-- **GITHUB**: `Arham43-ops`
-- **LOCATION**: `Remote / Earth`
+- **MAIL**: `apk6243@psu.edu`
+- **GITHUB**: `Abhinavvvkk07`
+- **LOCATION**: `State College, PA`
 
-> "I build digital products that refuse to be boring."
+> "Building scalable backends, real-time apps, and ML-powered products."
 
 ---
-**© 2025 ARHAM.exe // SYSTEM_END**
+**© 2025 ABHINAV.exe // SYSTEM_END**
