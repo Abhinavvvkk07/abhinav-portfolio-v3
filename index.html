@@ -1100,27 +1100,94 @@
                     </div>
                 </div>
 
-                <form class="space-y-6 bg-gray-50 p-6 border-2 border-black">
+                <form id="contact-form" class="space-y-6 bg-gray-50 p-6 border-2 border-black relative">
                     <div class="flex flex-col">
                         <label class="font-mono font-bold mb-1 uppercase text-xs">Identity</label>
-                        <input type="text" placeholder="NAME / COMPANY"
+                        <input type="text" name="name" placeholder="NAME / COMPANY" required
                             class="bg-white border-2 border-black p-3 font-bold focus:outline-none focus:bg-neo-yellow focus:shadow-hard-sm transition-all cursor-hover">
                     </div>
                     <div class="flex flex-col">
                         <label class="font-mono font-bold mb-1 uppercase text-xs">Coordinates</label>
-                        <input type="email" placeholder="EMAIL ADDRESS"
+                        <input type="email" name="email" placeholder="EMAIL ADDRESS" required
                             class="bg-white border-2 border-black p-3 font-bold focus:outline-none focus:bg-neo-yellow focus:shadow-hard-sm transition-all cursor-hover">
                     </div>
                     <div class="flex flex-col">
                         <label class="font-mono font-bold mb-1 uppercase text-xs">Transmission</label>
-                        <textarea rows="4" placeholder="PROJECT DETAILS..."
+                        <textarea name="message" rows="4" placeholder="PROJECT DETAILS..." required
                             class="bg-white border-2 border-black p-3 font-bold focus:outline-none focus:bg-neo-yellow focus:shadow-hard-sm transition-all resize-none cursor-hover"></textarea>
                     </div>
-                    <button type="submit"
-                        class="w-full bg-neo-blue text-white font-black text-xl py-4 border-2 border-black shadow-hard neo-button hover:bg-neo-black hover:translate-y-1 hover:shadow-none transition-all cursor-hover">
+                    <button type="submit" id="submit-btn"
+                        class="w-full bg-neo-blue text-white font-black text-xl py-4 border-2 border-black shadow-hard neo-button hover:bg-neo-black hover:translate-y-1 hover:shadow-none transition-all cursor-hover disabled:opacity-50 disabled:cursor-not-allowed">
                         TRANSMIT DATA
                     </button>
+
+                    <!-- Status Messages -->
+                    <div id="form-status"
+                        class="hidden absolute inset-0 bg-white/90 flex flex-col items-center justify-center text-center border-2 border-black p-4 z-10">
+                        <div id="status-icon" class="text-4xl mb-2"></div>
+                        <h3 id="status-title" class="font-black text-xl mb-1 uppercase"></h3>
+                        <p id="status-message" class="font-mono text-sm"></p>
+                        <button type="button" onclick="document.getElementById('form-status').classList.add('hidden')"
+                            class="mt-4 bg-black text-white px-4 py-2 font-bold hover:bg-neo-green hover:text-black border-2 border-black transition-all">
+                            CLOSE
+                        </button>
+                    </div>
                 </form>
+
+                <script>
+                    document.getElementById('contact-form').addEventListener('submit', async function (e) {
+                        e.preventDefault();
+
+                        const btn = document.getElementById('submit-btn');
+                        const statusDiv = document.getElementById('form-status');
+                        const icon = document.getElementById('status-icon');
+                        const title = document.getElementById('status-title');
+                        const message = document.getElementById('status-message');
+
+                        // Loading State
+                        btn.disabled = true;
+                        btn.textContent = 'TRANSMITTING...';
+
+                        const formData = {
+                            name: this.name.value,
+                            email: this.email.value,
+                            message: this.message.value
+                        };
+
+                        try {
+                            const response = await fetch('/api/contact', {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                },
+                                body: JSON.stringify(formData)
+                            });
+
+                            const data = await response.json();
+
+                            statusDiv.classList.remove('hidden');
+
+                            if (response.ok) {
+                                // Success
+                                icon.innerHTML = '<i class="ri-checkbox-circle-fill text-neo-green"></i>';
+                                title.textContent = 'TRANSMISSION SUCCESSFUL';
+                                message.textContent = "We'll be in touch shortly.";
+                                this.reset();
+                            } else {
+                                throw new Error(data.message || 'Transmission failed');
+                            }
+                        } catch (error) {
+                            // Error
+                            statusDiv.classList.remove('hidden');
+                            icon.innerHTML = '<i class="ri-error-warning-fill text-neo-red"></i>';
+                            title.textContent = 'TRANSMISSION FAILED';
+                            message.textContent = error.message;
+                        } finally {
+                            btn.disabled = false;
+                            btn.textContent = 'TRANSMIT DATA';
+                        }
+                    });
+                </script>
             </div>
         </div>
     </section>

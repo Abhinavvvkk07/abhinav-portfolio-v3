@@ -1,0 +1,15 @@
+{
+  "name": "neobrutalist",
+  "version": "1.0.0",
+  "description": "<div align=\"center\">   <br />   <br />   <h1>ABHINAV.EXE</h1>   <p>     <b>The Portfolio of the Future / Neo-Brutalist Edition</b>   </p>   <br />",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "nodemailer": "^8.0.1"
+  }
+}
